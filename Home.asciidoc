@@ -19,7 +19,7 @@ This wiki documents projects and infrastructure that I've set up to learn and tr
 * **encoding-app** pipelines are focused on the CI part of the CI/CD practices: pre-merge and post-merge jenkins pipelines are implemented for both app services and integrated with their respective github repositories. **encoding-app** demo is also focused on Docker, writing Dockerfiles and using docker-compose. Services are deployed as docker containers with docker-compose.
 * **google-online-boutique** demo is focused on deploying with kubernetes and cluster monitoring with Prometheus
 * build artifacts are stored in Nexus repository
-* docker images are stored in DockerHub registry
+* docker images are stored in a private DockerHub registry
 
 # Demo
 
