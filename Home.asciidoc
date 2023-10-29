@@ -33,5 +33,6 @@ This wiki documents projects and infrastructure that I've set up to learn and tr
 * aws ec2
 * ansible
 * docker and docker-compose
-* jenkins scripted pipelines and shared libraries, groovy
+* jenkins server management, scripted pipelines and shared libraries, groovy
+* nexus repository manager server management
 * bash and python scripting
