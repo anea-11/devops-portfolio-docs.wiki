@@ -18,3 +18,10 @@ This wiki documents projects and infrastructure that I've set up to learn and tr
 * 2 apps are used for demo purposes: **encoding-app** and **google-online-boutique**
 * **encoding-app** pipelines are focused on the CI part of the CI/CD practices: pre-merge and post-merge jenkins pipelines are implemented for both app services and integrated with their respective github repositories. **encoding-app** demo is also focused on Docker, writing Dockerfiles and using docker-compose. Services are deployed as docker containers with docker-compose.
 * **google-online-boutique** demo is focused on deploying with kubernetes and cluster monitoring with Prometheus
+* build artifacts are stored in Nexus repository
+* docker images are stored in DockerHub registry
+
+# Infrastructure
+* http://3.120.185.40:8080/[Jenkins server]
+* http://18.156.155.64:8081/[Nexus server]
+* http://3.67.71.92:8080/[Encoder-app web interface]
