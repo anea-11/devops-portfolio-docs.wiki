@@ -2,13 +2,19 @@
 
 This wiki documents projects and infrastructure that I've set up to learn and train DevOps technologies and practices.
 
-1. Infrastructure provisioning with terraform
+1. Infrastructure provisioning on aws with terraform
 * https://github.com/anea-11/infra-provisioning
 2. Configuring infrastructure and automating deployment tasks with ansible
 * https://github.com/anea-11/infra-config
-3. **Encoding-app** - application which consists of 2 services
+3. **encoding-app** - application which consists of 2 services
 * **encoder service** - https://github.com/anea-11/x265: I forked _x265_ video encoder, containerized it, added a simple server script and utilized as a backend service for encoding-app
-* **frontend service** - https://github.com/anea-11/frontend-demo: containerized service, based on nginx docker image, forwards requests to the encoding service; please forgive the simplicity of the webpage, I'm not a web dev and I just needed something that runs
-4. Jenkins shared library for CI/CD pipelines: 
+* **frontend service** - https://github.com/anea-11/frontend-demo: containerized service, based on nginx docker image, forwards requests to the encoder service; please forgive the simplicity of the webpage, I'm not a web dev and I just needed something that runs
+4. Jenkins shared library for CI/CD pipelines 
 * https://github.com/anea-11/jenkins-utils
-5. TODO: google-online-boutique
+5. TODO: **google-online-boutique**
+
+# Portfolio overview
+* CI/CD and application servers are on AWS. Since servers are used for training and demo purposes, infrastructure is minimalistic, but sufficient to cover the complete demo CI/CD pipelines for building, testing and deploying apps
+* 2 apps are used for demo purposes: **encoding-app** and **google-online-boutique**
+* **encoding-app** pipelines are focused on the CI part of the CI/CD practices: pre-merge and post-merge jenkins pipelines are implemented for both app services and integrated with their respective github repositories. **encoding-app** demo is also focused on Docker, writing Dockerfiles and using docker-compose. Services are deployed as docker containers with docker-compose.
+* **google-online-boutique** demo is focused on deploying with kubernetes and cluster monitoring with Prometheus
