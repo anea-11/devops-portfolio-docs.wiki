@@ -26,3 +26,12 @@ This wiki documents projects and infrastructure that I've set up to learn and tr
 * http://3.120.185.40:8080/[Jenkins] - username: guest, pass:guest - to see the pipelines in action
 * http://18.156.155.64:8081/[Nexus] - username: guest, pass:guest - to access Nexus repository manager, where the build artifacts are stored
 * http://3.67.71.92:8080/[encoding-app] - very simple encoding app web interface; clicking the button triggers encoding of a sample video on the server; message is received when encoding is done
+
+# Technologies & tools summary
+
+* terraform
+* aws ec2
+* ansible
+* docker and docker-compose
+* jenkins scripted pipelines and shared libraries, groovy
+* bash and python scripting
