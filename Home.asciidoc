@@ -22,7 +22,7 @@ This wiki documents projects and infrastructure that I've set up to learn and tr
 * docker images are stored in DockerHub registry
 
 # Demo
-(username:guest, password: guest) can be used for Jenkins and Nexus
+(username:guest, password: guest) can be used to access Jenkins and Nexus repository manager
 * http://3.120.185.40:8080/[Jenkins server]
 * http://18.156.155.64:8081/[Nexus server]
 * http://3.67.71.92:8080/[Encoder-app web interface]
