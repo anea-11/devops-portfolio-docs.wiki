@@ -11,7 +11,8 @@ This wiki documents projects and infrastructure that I've set up to learn and tr
 * **frontend service** - https://github.com/anea-11/frontend-demo: containerized service, based on nginx docker image, forwards requests to the encoder service; please forgive the simplicity of the webpage, I'm not a web dev and I just needed something that runs
 4. Jenkins shared library for CI/CD pipelines 
 * https://github.com/anea-11/jenkins-utils
-5. TODO: **google-online-boutique**
+5. Kubernetes manifests, helm charts and scripts for deploying Google's https://github.com/GoogleCloudPlatform/microservices-demo[online boutique microservices demo] application and Prometheus/Grafana monitoring stack to AWS EKS cluster
+*  https://github.com/anea-11/kubernetes-manifests
 
 # Portfolio overview
 * CI/CD and application servers are on AWS. Since servers are used for training and demo purposes, infrastructure is minimalistic, but sufficient to cover the complete demo CI/CD pipelines for building, testing and deploying apps
