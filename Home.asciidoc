@@ -7,35 +7,54 @@ This wiki documents projects and infrastructure that I've set up to learn and tr
 2. Configuring infrastructure and automating deployment tasks with ansible
 * https://github.com/anea-11/infra-config
 3. **encoding-app** - application which consists of 2 services
-* **encoder service** - https://github.com/anea-11/x265: I forked _x265_ video encoder, containerized it, added a simple server script and utilized as a backend service for encoding-app (relevant commits in devops demo context: after https://github.com/anea-11/x265/commit/a5e7271668e9af3a2ee6329bcd489c4da26b218d[a5e7271668e9af3a2ee6329bcd489c4da26b218d])
+* **encoder service** - https://github.com/anea-11/x265: I forked _x265_ video encoder, containerized it, added a simple server script and utilized as a backend service for encoding-app (relevant commits in devops training context: everything after https://github.com/anea-11/x265/commit/a5e7271668e9af3a2ee6329bcd489c4da26b218d[a5e7271668e9af3a2ee6329bcd489c4da26b218d])
 * **frontend service** - https://github.com/anea-11/frontend-demo: containerized service, based on nginx docker image, forwards requests to the encoder service; please forgive the simplicity of the webpage, I'm not a web dev and I just needed something that runs
-4. Jenkins shared library for CI/CD pipelines 
+4. Jenkins shared library for CI/CD pipelines
 * https://github.com/anea-11/jenkins-utils
 5. Kubernetes manifests, helm charts and scripts for deploying Google's https://github.com/GoogleCloudPlatform/microservices-demo[online boutique microservices demo] application and Prometheus/Grafana monitoring stack to AWS EKS cluster
 *  https://github.com/anea-11/kubernetes-manifests
 
-Note: Google's https://github.com/GoogleCloudPlatform/microservices-demo[online boutique microservices demo] application will be reffered to as **google-online-boutique** further in this document.
+Note: Google's https://github.com/GoogleCloudPlatform/microservices-demo[online boutique microservices demo] application will be referred to as **google-online-boutique** further in this document.
 
 # Portfolio overview
-* The entire infrastructure (CI/CD and application servers) are on AWS. Since servers are used for training and demo purposes, infrastructure is minimalistic, but sufficient to cover the complete demo CI/CD pipelines for building, testing and deploying apps
-* 2 apps are used for demo purposes: **encoding-app** and **google-online-boutique**
-* **encoding-app** pipelines are focused on the CI part of the CI/CD practices: pre-merge and post-merge jenkins pipelines are implemented for both app services and integrated with their respective github repositories. **encoding-app** demo is also focused on Docker, writing Dockerfiles and using docker-compose. Services are deployed as docker containers with docker-compose.
-* **google-online-boutique** demo is focused on deploying with kubernetes and cluster monitoring with Prometheus
-* build artifacts are stored in Nexus repository
-* docker images are stored in a private DockerHub registry
+
+### Infrastructure setup and configuration
+* The entire infrastructure (CI/CD and application servers) is on AWS
+* https://github.com/anea-11/infra-provisioning[terraform configurations] are used to provision the infrastructure
+* AWS S3 bucket is used for terraform remote state
+* https://github.com/anea-11/infra-config[ansible playbooks] are used to configure the infrastructure
+
+### encoding-app: CI-focused demo
+* **encoding-app** https://github.com/anea-11/jenkins-utils/tree/main/vars[pipelines] are focused on the CI part of the CI/CD practices: pre-merge and post-merge jenkins pipelines are implemented for both app services and integrated with their respective github repositories. pre-merge pipeline build is triggered when a PR is opened/updated; post-merge pipeline build is triggered when a PR is merged to the main branch
+* encoding-app demo also focuses on Docker, writing https://github.com/anea-11/x265/tree/master/docker[Dockerfiles] and using docker-compose. Services are deployed as docker containers with https://github.com/anea-11/infra-config/blob/main/roles/deploy_encoding_app/tasks/main.yml[docker-compose]. CI/CD https://github.com/anea-11/jenkins-utils/blob/main/vars/deployEncodingAppToTestingPipeline.groovy[pipeline] for deploying the app can be manually triggered
+* Build artifacts are stored on Nexus repository manager server
+* Docker images are stored in a private DockerHub registry
+
+### google-online-boutique and cluster monitoring - k8s & cloud focused demo
+* **google-online-boutique** and cluster monitoring demo covers deploying a microservices application to a managed kubernetes cluster (AWS EKS), creating https://github.com/anea-11/kubernetes-manifests[helm charts and Helmfiles] for the app, installing third-party helm charts for monitoring stack (https://artifacthub.io/packages/helm/prometheus-community/prometheus[Prometheus] / https://artifacthub.io/packages/helm/grafana/grafana[Grafana])
+* Storage for stateful apps is dynamically provisioned with Amazon's EFS CSI driver
+* AWS load balancer is used to access the cluster
+* EKS cluster is provisioned with https://github.com/anea-11/infra-provisioning/tree/main/modules/aws_google_online_boutique[terraform] and configured with https://github.com/anea-11/infra-config/blob/main/playbooks/config-aws-eks-cluster.yaml[ansible]
+* https://github.com/anea-11/jenkins-utils/blob/main/vars/deployOnlineBoutiqueToEKS.groovy[Jenkins pipeline] automates deploying google-online-boutique to the cluster
 
 # Demo
 
-* http://3.120.185.40:8080/[Jenkins] - username: guest, pass:guest - to see the pipelines in action
-* http://18.156.155.64:8081/[Nexus] - username: guest, pass:guest - to access Nexus repository manager, where the build artifacts are stored
-* http://3.67.71.92:8080/[encoding-app] - very simple encoding app web interface; clicking the button triggers encoding of a sample video on the server; message is received when encoding is done
+All this talk about the demo, but where is it?
+
+* AWS resources are costly, so having them up and running but not utilized would be wasteful
+* Live demo of bringing up the infrastructure and deploying the apps, or a walk-through with previously prepared infra and apps is **available upon request**
 
 # Technologies & tools summary
 
 * terraform
-* aws ec2
+* aws ec2, iam, efs, eks
 * ansible
 * docker and docker-compose
 * jenkins scripted pipelines and shared libraries, groovy; jenkins server management
 * nexus repository manager server management
 * bash and python scripting
+* kubernetes, helm, Helmfile
+* Prometheus, Grafana
+
+# Contact
+andrijana.ojdanic@tutanota.com
