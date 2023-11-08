@@ -47,7 +47,7 @@ All this talk about the demo, but where is it?
 # Technologies & tools summary
 
 * terraform
-* aws ec2, iam, efs, eks
+* aws ec2, iam, efs, eks, s3
 * ansible
 * docker and docker-compose
 * jenkins scripted pipelines and shared libraries, groovy; jenkins server management
