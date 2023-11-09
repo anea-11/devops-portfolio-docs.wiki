@@ -18,6 +18,9 @@ Note: Google's https://github.com/GoogleCloudPlatform/microservices-demo[online 
 
 # Portfolio overview
 
+### Introduction
+Portfolio project consists of automating infrastructure provisioning and configuration, implementing CI/CD pipelines for building and deploying encoding-app, implementing CI/CD pipelines and k8s manifests for deploying google-online-boutique to EKS cluster.
+
 ### Infrastructure setup and configuration
 * The entire infrastructure (CI/CD and application servers) is on AWS
 * https://github.com/anea-11/infra-provisioning[terraform configurations] are used to provision the infrastructure
