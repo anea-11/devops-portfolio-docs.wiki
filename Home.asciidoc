@@ -61,10 +61,3 @@ All this talk about the demo, but where is it?
 
 # Contact
 andrijana.ojdanic@tutanota.com
-
-# For DevOps bootcamp review - follow-along repositories
-- https://github.com/anea-11/ansible
-- https://github.com/anea-11/terraform
-- https://github.com/anea-11/k8s-microservices
-- https://github.com/anea-11/super-basic-minikube-cluster
-- https://github.com/anea-11/jenkins-java-maven-demo
