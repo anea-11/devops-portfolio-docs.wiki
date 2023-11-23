@@ -1,6 +1,6 @@
 # Introduction
 
-This wiki documents projects and infrastructure that I've set up to learn and train DevOps technologies and practices.
+This wiki documents projects and infrastructure that I've set up to showcase some DevOps technologies and practices.
 
 1. Infrastructure provisioning on aws with terraform
 * https://github.com/anea-11/infra-provisioning
