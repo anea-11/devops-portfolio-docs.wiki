@@ -1,63 +1,15 @@
-# Introduction
+# Overview
 
-This wiki documents projects and infrastructure that I've set up to showcase some DevOps technologies and practices.
+Portfolio projects simulate DevOps processes within a company and combine widely-used tools to support infrastructure management and different stages of software development lifecycle.
 
-1. Infrastructure provisioning on aws with terraform
-* https://github.com/anea-11/infra-provisioning
-2. Configuring infrastructure and automating deployment tasks with ansible
-* https://github.com/anea-11/infra-config
-3. **encoding-app** - application which consists of 2 services
-* **encoder service** - https://github.com/anea-11/x265: I forked _x265_ video encoder, containerized it, added a simple server script and utilized as a backend service for encoding-app (relevant commits in devops training context: everything after https://github.com/anea-11/x265/commit/a5e7271668e9af3a2ee6329bcd489c4da26b218d[a5e7271668e9af3a2ee6329bcd489c4da26b218d])
-* **frontend service** - https://github.com/anea-11/frontend-demo: containerized service, based on nginx docker image, forwards requests to the encoder service; please forgive the simplicity of the webpage, I'm not a web dev and I just needed something that runs
-4. Jenkins shared library for CI/CD pipelines
-* https://github.com/anea-11/jenkins-utils
-5. Kubernetes manifests, helm charts and scripts for deploying Google's https://github.com/GoogleCloudPlatform/microservices-demo[online boutique microservices demo] application and Prometheus/Grafana monitoring stack to AWS EKS cluster
-*  https://github.com/anea-11/kubernetes-manifests
+* Simulated Company deploys 2 applications: **encoding-app** and **online-boutique**
+* Terraform is used to https://github.com/anea-11/infra-provisioning[provision infrastructure on AWS]
+* Ansible is used to https://github.com/anea-11/infra-config[configure infrastructure and automate deployment tasks]
+* Jenkins is used to https://github.com/anea-11/jenkins-utils[automate CI/CD pipelines]
+* Kubernetes (EKS on AWS) is used to https://github.com/anea-11/kubernetes-manifests[deploy online-boutique app]
 
-Note: Google's https://github.com/GoogleCloudPlatform/microservices-demo[online boutique microservices demo] application will be referred to as **google-online-boutique** further in this document.
-
-# Portfolio overview
-
-### Introduction
-Portfolio project consists of automating infrastructure provisioning and configuration, implementing CI/CD pipelines for building and deploying encoding-app, implementing CI/CD pipelines and k8s manifests for deploying google-online-boutique
-
-### Infrastructure setup and configuration
-* The entire infrastructure (CI/CD and application servers) is on AWS
-* https://github.com/anea-11/infra-provisioning[terraform configurations] are used to provision the infrastructure
-* AWS S3 bucket is used for terraform remote state
-* https://github.com/anea-11/infra-config[ansible playbooks] are used to configure the infrastructure
-
-### encoding-app: CI-focused demo
-* **encoding-app** https://github.com/anea-11/jenkins-utils/tree/main/vars[pipelines] are focused on the CI part of the CI/CD practices: pre-merge and post-merge jenkins pipelines are implemented for both app services and integrated with their respective github repositories. pre-merge pipeline build is triggered when a PR is opened/updated; post-merge pipeline build is triggered when a PR is merged to the main branch
-* encoding-app demo also focuses on Docker, writing https://github.com/anea-11/x265/tree/master/docker[Dockerfiles] and using docker-compose. Services are deployed as docker containers with https://github.com/anea-11/infra-config/blob/main/roles/deploy_encoding_app/tasks/main.yml[docker-compose]. CI/CD https://github.com/anea-11/jenkins-utils/blob/main/vars/deployEncodingAppToTestingPipeline.groovy[pipeline] for deploying the app can be manually triggered
-* Build artifacts are stored on Nexus repository manager server
-* Docker images are stored in a private DockerHub registry
-
-### google-online-boutique and cluster monitoring - k8s & cloud focused demo
-* **google-online-boutique** and cluster monitoring demo covers deploying a microservices application to a managed kubernetes cluster (AWS EKS), creating https://github.com/anea-11/kubernetes-manifests[helm charts and Helmfiles] for the app, installing third-party helm charts for monitoring stack (https://artifacthub.io/packages/helm/prometheus-community/prometheus[Prometheus] / https://artifacthub.io/packages/helm/grafana/grafana[Grafana])
-* Storage for stateful apps is dynamically provisioned with Amazon's EFS CSI driver
-* AWS load balancer is used to access the cluster
-* EKS cluster is provisioned with https://github.com/anea-11/infra-provisioning/tree/main/modules/aws_google_online_boutique[terraform] and configured with https://github.com/anea-11/infra-config/blob/main/playbooks/config-aws-eks-cluster.yaml[ansible]
-* https://github.com/anea-11/jenkins-utils/blob/main/vars/deployOnlineBoutiqueToEKS.groovy[Jenkins pipeline] automates deploying google-online-boutique to the cluster
-
-# Demo
-
-All this talk about the demo, but where is it?
-
-* AWS resources are costly, so having them up and running but not utilized would be wasteful
-* Live demo of bringing up the infrastructure and deploying the apps, or a walk-through with previously prepared infra and apps is **available upon request**
-
-# Technologies & tools summary
-
-* terraform
-* aws ec2, iam, efs, eks, s3
-* ansible
-* docker and docker-compose
-* jenkins scripted pipelines and shared libraries, groovy; jenkins server management
-* nexus repository manager server management
-* bash and python scripting
-* kubernetes, helm, Helmfile
-* Prometheus, Grafana
-
-# Contact
-andrijana.ojdanic@tutanota.com
+# Apps
+* encoding-app consists of 2 services:
+1. https://github.com/anea-11/frontend-demo[frontend] - based on nginx docker container, serves a webpage for triggering video encoding on backend
+2. https://github.com/anea-11/x265[backend] - open-source x265 video encoder app is forked, extended with a server script and dockerized. This is used as a backend service which encodes a video which resides on the server when triggered.
+* https://github.com/GoogleCloudPlatform/microservices-demo[online-boutique] - open-source application developed by Google to demonstrate microservice architecture. Google provides docker images which are deployed in 
