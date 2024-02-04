@@ -11,8 +11,6 @@
 * Ansible is used to https://github.com/anea-11/infra-config[configure infrastructure and automate deployment tasks]
 * Jenkins is used to https://github.com/anea-11/jenkins-utils[automate CI/CD pipelines]
 * Kubernetes (EKS on AWS) is used to https://github.com/anea-11/kubernetes-manifests[deploy online-boutique app]
----
-* Note: encoding-app is https://github.com/anea-11/infra-config/blob/main/roles/deploy_encoding_app/tasks/main.yml[deployed with Docker Compose]
 
 # Apps
 * encoding-app consists of 2 services:
