@@ -3,7 +3,7 @@
 * Portfolio projects simulate DevOps processes within a company. Let's simply call this imaginary company __The Company__.
 * __The Company__ hosts all of its infrastructure on AWS
 * __The Company__ deploys 2 web applications: **encoding-app** and **online-boutique**
-* **encoding-app** allows users to trigger video encoding on company servers
+* **encoding-app** is a web-based app tha allows users to trigger video encoding on company servers
 * **online-boutique** is a a web-based e-commerce app
 
 # Infrastructure & CICD repositories
