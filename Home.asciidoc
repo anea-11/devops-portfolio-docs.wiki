@@ -6,7 +6,7 @@
 * **encoding-app** allows users to trigger video encoding on company servers
 * **online-boutique** is a a web-based e-commerce app
 
-# Overview
+# Tech stack and code
 * Terraform is used to https://github.com/anea-11/infra-provisioning[provision infrastructure on AWS]
 * Ansible is used to https://github.com/anea-11/infra-config[configure infrastructure and automate deployment tasks]
 * Jenkins is used to https://github.com/anea-11/jenkins-utils[automate CI/CD pipelines]
