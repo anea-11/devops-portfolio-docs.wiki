@@ -6,12 +6,13 @@
 * **encoding-app** allows users to trigger video encoding on company servers
 * **online-boutique** is a a web-based e-commerce app
 
-# Tech stack and code
-* Terraform is used to https://github.com/anea-11/infra-provisioning[provision infrastructure on AWS]
+# Code
+* Terraform is used to https://github.com/anea-11/infra-provisioning[provision infrastructure on AWS] 
 * Ansible is used to https://github.com/anea-11/infra-config[configure infrastructure and automate deployment tasks]
 * Jenkins is used to https://github.com/anea-11/jenkins-utils[automate CI/CD pipelines]
 * Kubernetes (EKS on AWS) is used to https://github.com/anea-11/kubernetes-manifests[deploy online-boutique app]
-* encoding-app is https://github.com/anea-11/infra-config/blob/main/roles/deploy_encoding_app/tasks/main.yml[deployed with Docker Compose]
+---
+* Note: encoding-app is https://github.com/anea-11/infra-config/blob/main/roles/deploy_encoding_app/tasks/main.yml[deployed with Docker Compose]
 
 # Apps
 * encoding-app consists of 2 services:
