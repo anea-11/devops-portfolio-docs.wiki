@@ -10,7 +10,8 @@
 * Terraform is used to https://github.com/anea-11/infra-provisioning[provision infrastructure on AWS] 
 * Ansible is used to https://github.com/anea-11/infra-config[configure infrastructure and automate deployment tasks]
 * Jenkins is used to https://github.com/anea-11/jenkins-utils[automate CI/CD pipelines]
-* Kubernetes (EKS on AWS) is used to https://github.com/anea-11/kubernetes-manifests[deploy online-boutique app and Prometheus/Grafana stack for cluster monitoring]
+* Kubernetes (EKS on AWS) is used to https://github.com/anea-11/kubernetes-manifests[deploy online-boutique app]
+** Prometheus/Grafana stack is deployed in EKS cluster for monitoring cluster health
 
 # Application repositories
 * **encoding-app** consists of 2 services:
