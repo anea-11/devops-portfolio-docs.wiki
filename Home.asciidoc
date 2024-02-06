@@ -18,4 +18,4 @@
 1. https://github.com/anea-11/frontend-demo[frontend] - based on nginx docker container, serves a webpage for triggering video encoding on backend
 2. https://github.com/anea-11/x265[backend] - open-source x265 video encoder app is forked, extended with a server script and dockerized. This is used as a backend service which encodes a video when triggered from frontend.
 
-* https://github.com/GoogleCloudPlatform/microservices-demo[online-boutique] - open-source application developed by Google to demonstrate microservice architecture. Google provides docker images which are deployed in AWS EKS for portfolio projects.
+* https://github.com/GoogleCloudPlatform/microservices-demo[online-boutique] - open-source application developed by Google to demonstrate microservices architecture. Google provides docker images which are deployed in AWS EKS for portfolio projects.
